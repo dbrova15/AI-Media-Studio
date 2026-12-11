@@ -1,0 +1,185 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Монтажний проєкт AI Media Studio",
+  "type": "object",
+  "required": ["schema_version", "format", "scenes"],
+  "properties": {
+    "schema_version": {"const": 1},
+    "format": {"enum": ["landscape", "portrait", "square"]},
+    "fps": {"type": "integer", "minimum": 1, "maximum": 60, "default": 24},
+    "scenes": {"type": "array", "minItems": 1, "items": {"$ref": "#/$defs/scene"}},
+    "audio": {"type": "array", "items": {"$ref": "#/$defs/track"}},
+    "soundtrack": {"$ref": "#/$defs/soundtrack"},
+    "audio_roles": {
+      "type": "object", "additionalProperties": false,
+      "properties": {"voice": {"type": "boolean"}, "music": {"type": "boolean"},
+                     "ambience": {"type": "boolean"}, "sfx": {"type": "boolean"}}
+    }
+  },
+  "$defs": {
+    "layer": {
+      "type": "object",
+      "required": ["source"],
+      "properties": {
+        "source": {"type": "string", "minLength": 1},
+        "kind": {"enum": ["image", "video"]},
+        "fit": {"enum": ["cover", "contain"]},
+        "opacity": {"type": "number", "minimum": 0, "maximum": 1},
+        "depth": {"type": "number", "minimum": 0},
+        "trim_frames": {"type": "integer", "minimum": 0}
+      }
+    },
+    "scene": {
+      "allOf": [{"$ref": "#/$defs/layer"}, {
+        "type": "object",
+        "required": ["id", "frames"],
+        "properties": {
+          "id": {"type": "string", "pattern": "^[a-zA-Z0-9_-]+$"},
+          "frames": {"type": "integer", "minimum": 1},
+          "kicker": {"type": "string"},
+          "title": {"type": "string"},
+          "layout": {"enum": ["showcase", "full"]},
+          "accent": {"type": "string", "pattern": "^#[a-fA-F0-9]{6}$"},
+          "effects": {"type": "array", "items": {"enum": ["mist", "particles", "glow"]}},
+          "layers": {"type": "array", "items": {"$ref": "#/$defs/layer"}},
+          "camera": {
+            "type": "object",
+            "properties": {
+              "from": {"$ref": "#/$defs/transform"},
+              "to": {"$ref": "#/$defs/transform"}
+            }
+          },
+          "transition": {
+            "type": "object",
+            "required": ["type", "frames"],
+            "properties": {
+              "type": {"enum": ["cut", "fade", "dissolve", "wipeleft", "wiperight"]},
+              "frames": {"type": "integer", "minimum": 0}
+            }
+          },
+          "narration": {"$ref": "#/$defs/narration"},
+          "cinematic": {"$ref": "#/$defs/cinematic"},
+          "music_prompt": {"type": "string", "pattern": "\\S"},
+          "music_engine": {"enum": ["ace_step", "stable_audio_3"]},
+          "captions": {"type": "array", "items": {"$ref": "#/$defs/cue"}},
+          "audio": {"type": "array", "items": {"$ref": "#/$defs/track"}}
+        }
+      }]
+    },
+    "transform": {
+      "type": "array",
+      "items": {"type": "number"},
+      "minItems": 3,
+      "maxItems": 3
+    },
+    "cinematic": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "interpolation": {"enum": ["sine", "linear"], "default": "sine"},
+        "fade_in_frames": {"type": "integer", "minimum": 0},
+        "fade_out_frames": {"type": "integer", "minimum": 0},
+        "caption_center": {"type": "number", "minimum": 25, "maximum": 75},
+        "grade": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "from": {"$ref": "#/$defs/grade"},
+            "to": {"$ref": "#/$defs/grade"}
+          }
+        }
+      }
+    },
+    "grade": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "brightness": {"type": "number", "minimum": 0, "maximum": 2},
+        "contrast": {"type": "number", "minimum": 0, "maximum": 2},
+        "saturation": {"type": "number", "minimum": 0, "maximum": 2},
+        "temperature": {"type": "number", "minimum": -1, "maximum": 1},
+        "vignette": {"type": "number", "minimum": 0, "maximum": 1}
+      }
+    },
+    "cue": {
+      "type": "object",
+      "required": ["start_ms", "end_ms", "text"],
+      "properties": {
+        "start_ms": {"type": "integer", "minimum": 0},
+        "end_ms": {"type": "integer", "minimum": 1},
+        "text": {"type": "string", "minLength": 1}
+      }
+    },
+    "narration": {
+      "type": "object",
+      "required": ["voice", "segments"],
+      "properties": {
+        "voice": {"enum": ["lada", "ukrainian", "kristin", "norman"]},
+        "speaker_id": {"type": "integer", "minimum": 0},
+        "rate": {"type": "number", "minimum": 0.5, "maximum": 2},
+        "delay_ms": {"type": "integer", "minimum": 0},
+        "segments": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "required": ["text"],
+            "properties": {
+              "text": {"type": "string", "minLength": 1},
+              "pause_ms": {"type": "integer", "minimum": 0, "maximum": 60000}
+            }
+          }
+        }
+      }
+    },
+    "track": {
+      "type": "object",
+      "required": ["file", "role"],
+      "properties": {
+        "file": {"type": "string", "minLength": 1},
+        "role": {"enum": ["voice", "music", "ambience", "sfx"]},
+        "start_ms": {"type": "integer", "minimum": 0},
+        "source_ms": {"type": "integer", "minimum": 0},
+        "duration_ms": {"type": "integer", "minimum": 1},
+        "gain_db": {"type": "number"},
+        "fade_in_ms": {"type": "integer", "minimum": 0},
+        "fade_out_ms": {"type": "integer", "minimum": 0}
+      }
+    },
+    "soundtrack": {
+      "type": "object",
+      "required": ["clips"],
+      "properties": {
+        "duration_ms": {"type": "integer", "minimum": 1},
+        "gain_db": {"type": "number", "default": -12},
+        "clips": {"type": "array", "minItems": 1, "items": {"$ref": "#/$defs/music_clip"}},
+        "silences": {"type": "array", "items": {
+          "type": "object", "required": ["start_ms", "end_ms"],
+          "properties": {"start_ms": {"type": "integer", "minimum": 0}, "end_ms": {"type": "integer", "minimum": 1}}
+        }}
+      }
+    },
+    "music_clip": {
+      "type": "object",
+      "oneOf": [{"required": ["file"]}, {"required": ["composition_id"]}],
+      "dependentRequired": {"take_id": ["composition_id"]},
+      "properties": {
+        "file": {"type": "string", "minLength": 1},
+        "composition_id": {"type": "string", "pattern": "^[0-9a-f]{32}$"},
+        "take_id": {"type": "string", "pattern": "^[0-9a-f]{32}$"},
+        "start_ms": {"type": "integer", "minimum": 0},
+        "source_start_ms": {"type": "integer", "minimum": 0},
+        "source_end_ms": {"type": "integer", "minimum": 1},
+        "fade_in_ms": {"type": "integer", "minimum": 0},
+        "fade_out_ms": {"type": "integer", "minimum": 0},
+        "gain_db": {"type": "number"},
+        "repeat": {"type": "integer", "minimum": 1},
+        "repeat_crossfade_ms": {"type": "integer", "minimum": 1},
+        "automation": {"type": "array", "items": {
+          "type": "object", "required": ["time_ms", "gain_db"],
+          "properties": {"time_ms": {"type": "integer", "minimum": 0}, "gain_db": {"type": "number"}}
+        }}
+      }
+    }
+  }
+}

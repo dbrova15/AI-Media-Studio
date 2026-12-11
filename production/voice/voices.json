@@ -1,0 +1,10 @@
+{
+  "piper_revision": "7e394cbe8861b97c4b4bccbae60f2ce57dcd916f",
+  "whisper_revision": "ebe41f70d5b6dfa9166e2c581c45c9c0cfc57b66",
+  "voices": {
+    "lada": {"model": "uk_UA-lada-medium", "directory": "uk/uk_UA/lada/medium", "language": "uk", "recordings_license": "Apache-2.0"},
+    "ukrainian": {"model": "uk_UA-ukrainian_tts-medium", "directory": "uk/uk_UA/ukrainian_tts/medium", "language": "uk", "recordings_license": "CC0-1.0"},
+    "kristin": {"model": "en_US-kristin-medium", "directory": "en/en_US/kristin/medium", "language": "en", "recordings_license": "Public domain"},
+    "norman": {"model": "en_US-norman-medium", "directory": "en/en_US/norman/medium", "language": "en", "recordings_license": "Public domain"}
+  }
+}

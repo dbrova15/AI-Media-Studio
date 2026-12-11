@@ -1,0 +1,70 @@
+# Локальні інструкції, історія Codex і перевірки студії
+/.agents/
+/.codex/
+/.specs/
+
+# Робочі матеріали, завантаження, налаштування та результати
+/downloads/
+/media/
+/runs/
+/music_library/
+/voice_library/
+/production/cursed-dungeon*/
+/production/demo/assets/
+/studio/storage-root.txt
+/studio/comfy-root.txt
+/studio/extra_model_paths.yaml
+
+# Встановлені залежності, кеші та тимчасові файли
+/.remotion/
+node_modules/
+__pycache__/
+*.py[cod]
+.venv/
+.cache/
+/production/voice/.piper/
+/production/voice/.whisper/
+/production/voice/.qwen3-tts/
+/production/voice/models/
+*.partial
+*.part
+*.log
+
+# Ваги й пакети сторонніх компонентів
+*.safetensors
+*.ckpt
+*.gguf
+*.onnx
+*.pt
+*.pth
+*.bin
+*.npz
+*.whl
+*.7z
+*.zip
+
+# Створені та імпортовані медіа
+*.png
+*.jpg
+*.jpeg
+*.webp
+*.gif
+*.wav
+*.flac
+*.mp3
+*.m4a
+*.ogg
+*.mp4
+*.mov
+*.webm
+*.mkv
+
+# Локальні облікові дані й бази
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.db
+*.db-*
+*.sqlite*

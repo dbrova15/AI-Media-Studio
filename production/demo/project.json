@@ -1,0 +1,65 @@
+{
+  "$schema": "../project.schema.json",
+  "schema_version": 1,
+  "format": "landscape",
+  "fps": 24,
+  "scenes": [
+    {
+      "id": "intro",
+      "frames": 144,
+      "source": "assets/robot.png",
+      "kind": "image",
+      "layout": "showcase",
+      "accent": "#ffe094",
+      "kicker": "МАЙСТЕРНЯ • 01",
+      "title": "Іскра",
+      "camera": {"from": [1.03, 0, 3], "to": [1.14, -1, 4]},
+      "effects": ["mist", "particles"],
+      "narration": {"voice": "lada", "rate": 1.0, "delay_ms": 800, "segments": [
+        {"text": "Знайомся, це Іскра.", "pause_ms": 260},
+        {"text": "Маленький робот із великою мрією."}
+      ]}
+    },
+    {
+      "id": "motion",
+      "frames": 144,
+      "source": "assets/robot-pose.png",
+      "kind": "image",
+      "layout": "showcase",
+      "accent": "#9df4e3",
+      "kicker": "МАЙСТЕРНЯ • 02",
+      "title": "Перший рух",
+      "camera": {"from": [1.15, 2, 2], "to": [1.06, -1, 0]},
+      "layers": [{"source": "assets/glints.png", "kind": "image", "opacity": 0.6, "depth": 2.1}],
+      "effects": ["particles", "glow"],
+      "transition": {"type": "fade", "frames": 12},
+      "narration": {"voice": "lada", "rate": 1.0, "delay_ms": 750, "segments": [
+        {"text": "Крок за кроком,", "pause_ms": 220},
+        {"text": "він вчиться рухатися у світі світла."}
+      ]}
+    },
+    {
+      "id": "finale",
+      "frames": 144,
+      "source": "assets/robot-display.png",
+      "kind": "image",
+      "layout": "showcase",
+      "accent": "#ffe094",
+      "kicker": "МАЙСТЕРНЯ • 03",
+      "title": "Далі — більше",
+      "camera": {"from": [1.04, 0, 2], "to": [1.16, 0, 3]},
+      "effects": ["mist", "particles", "glow"],
+      "transition": {"type": "dissolve", "frames": 12},
+      "narration": {"voice": "lada", "rate": 0.98, "delay_ms": 750, "segments": [
+        {"text": "І це лише початок.", "pause_ms": 250},
+        {"text": "Пригода Іскри вже попереду."}
+      ]}
+    }
+  ],
+  "audio": [
+    {"file": "assets/music.wav", "role": "music", "start_ms": 0, "duration_ms": 17000, "gain_db": -9, "fade_in_ms": 700, "fade_out_ms": 1150},
+    {"file": "assets/chime.wav", "role": "sfx", "start_ms": 400, "gain_db": -9},
+    {"file": "assets/chime.wav", "role": "sfx", "start_ms": 5450, "gain_db": -7},
+    {"file": "assets/chime.wav", "role": "sfx", "start_ms": 10950, "gain_db": -8}
+  ]
+}

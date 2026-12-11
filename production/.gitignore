@@ -1,0 +1,7 @@
+**/node_modules/
+voice/.piper/
+voice/.whisper/
+voice/models/
+voice/.cache/
+video/.npm-cache/
+demo/.render-cache/

@@ -1,0 +1,11 @@
+{
+  "assets": [
+    {"file": "assets/robot.png", "source": "../../media/output/studio/full-body-character_00001_.png", "rights": "Внутрішня тестова генерація FLUX.2 Klein 4B. Умови моделі в MODEL_REGISTRY.md."},
+    {"file": "assets/robot-pose.png", "source": "../../media/output/studio/character-pose_00001_.png", "rights": "Внутрішня тестова генерація FLUX.2 Klein 4B. Умови моделі в MODEL_REGISTRY.md."},
+    {"file": "assets/robot-display.png", "source": "../../media/output/studio/multi-reference-edit_00002_.png", "rights": "Внутрішня тестова генерація FLUX.2 Klein 4B. Умови моделі в MODEL_REGISTRY.md."},
+    {"file": "assets/music.wav", "source": "make_assets.py#music", "rights": "Синтезовані для цього демо тони. Сторонніх музичних записів і семплів немає."},
+    {"file": "assets/chime.wav", "source": "make_assets.py#chime", "rights": "Синтезовані для цього демо тони. Сторонніх звукових записів і семплів немає."},
+    {"file": "assets/glints.png", "source": "make_assets.py#glints", "rights": "Прозоре зображення, побудоване кодом для цього демо."},
+    {"file": "project.json#scenes", "source": "../voice/voices.json#lada", "rights": "Синтез Piper голосом Lada. Картка датасету вказує Apache-2.0, джерела в MODEL_REGISTRY.md."}
+  ]
+}

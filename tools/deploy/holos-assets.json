@@ -1,0 +1,70 @@
+{
+  "ipa": {
+    "path": "ipa-uk-3faf05ec50fd4880965b6c76f8e479a4f82117f5.zip",
+    "url": "https://codeload.github.com/lang-uk/ipa-uk/zip/3faf05ec50fd4880965b6c76f8e479a4f82117f5",
+    "bytes": 14907,
+    "sha256": "247ed1a5ac07c986c9962c4a8b3de4f079b72b231c8d4679927259824f0ed12d"
+  },
+  "assets": [
+    {
+      "path": "holos-model/encoder.onnx",
+      "url": "https://huggingface.co/patriotyk/HolosTTS/resolve/5d40fbaa99e55ebd3359a161bc86728ffdbd5c5f/onnx-int8/encoder.onnx",
+      "bytes": 217064975,
+      "sha256": "1dbb302b305c57c40a77d08b512214fa1714561aba9dda188b45da2e79d1b1a9"
+    },
+    {
+      "path": "holos-model/prosody.onnx",
+      "url": "https://huggingface.co/patriotyk/HolosTTS/resolve/5d40fbaa99e55ebd3359a161bc86728ffdbd5c5f/onnx-int8/prosody.onnx",
+      "bytes": 23338460,
+      "sha256": "2d2b33b32bf5584c837af24c4c8b4cf4f7a0370256ea72908a4cc3216d2f650c"
+    },
+    {
+      "path": "holos-model/decoder.onnx",
+      "url": "https://huggingface.co/patriotyk/HolosTTS/resolve/5d40fbaa99e55ebd3359a161bc86728ffdbd5c5f/onnx-int8/decoder.onnx",
+      "bytes": 82692164,
+      "sha256": "e112001b5d1bb3849545e8df814cfdeb1060eabeb3e60e197e7d1c3cbbd925c3"
+    },
+    {
+      "path": "holos-model/holos_onnx.json",
+      "url": "https://huggingface.co/patriotyk/HolosTTS/resolve/5d40fbaa99e55ebd3359a161bc86728ffdbd5c5f/onnx-int8/holos_onnx.json",
+      "bytes": 2725,
+      "sha256": "a9480fa95168180683d5502694227ffa6518743f3ef2352ae02aac46bb6c407d"
+    },
+    {
+      "path": "cc0-voices/voices.npz",
+      "url": "https://huggingface.co/datasets/Morkon/holos-voices-uk-cc0/resolve/0cb7c4ede75a251b2983d5848ed6b51f128c78a1/voices.npz",
+      "bytes": 28535,
+      "sha256": "b42ed51688ca0f58708f14512b36bfef457c0fc80143b2ce0548903045b369f4"
+    },
+    {
+      "path": "cc0-voices/names.json",
+      "url": "https://huggingface.co/datasets/Morkon/holos-voices-uk-cc0/resolve/0cb7c4ede75a251b2983d5848ed6b51f128c78a1/names.json",
+      "bytes": 24505,
+      "sha256": "a7437d0b4b57d0f899ec2c02871f1bbe317a613a7c67d0c7ae47bfc2bc5aab26"
+    },
+    {
+      "path": "cc0-voices/manifest.json",
+      "url": "https://huggingface.co/datasets/Morkon/holos-voices-uk-cc0/resolve/0cb7c4ede75a251b2983d5848ed6b51f128c78a1/manifest.json",
+      "bytes": 112710,
+      "sha256": "67f88a1234ebd121b7ea5c58106e9f7fd190f62fddf41e10bc03ca91a1f4c327"
+    },
+    {
+      "path": "cc0-voices/SOURCES.md",
+      "url": "https://huggingface.co/datasets/Morkon/holos-voices-uk-cc0/resolve/0cb7c4ede75a251b2983d5848ed6b51f128c78a1/SOURCES.md",
+      "bytes": 44505,
+      "sha256": "622710426db83b0fb39211258252e40d95b0f6b235568fbd562e73821d552010"
+    },
+    {
+      "path": "cc0-voices/LICENSE",
+      "url": "https://huggingface.co/datasets/Morkon/holos-voices-uk-cc0/resolve/0cb7c4ede75a251b2983d5848ed6b51f128c78a1/LICENSE",
+      "bytes": 7927,
+      "sha256": "fb18b61d7eda4a376ca870850e5fa851c09308ba7e0a1f3e1864fc44168a34b5"
+    },
+    {
+      "path": "cc0-voices/SHA256SUMS",
+      "url": "https://huggingface.co/datasets/Morkon/holos-voices-uk-cc0/resolve/0cb7c4ede75a251b2983d5848ed6b51f128c78a1/SHA256SUMS",
+      "bytes": 6681,
+      "sha256": "c75122d5be787fa35067249f24d9e4c3839c480a9d5578c40084b74115f18d09"
+    }
+  ]
+}

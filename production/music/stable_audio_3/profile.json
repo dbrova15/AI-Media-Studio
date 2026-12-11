@@ -1,0 +1,21 @@
+{
+  "backend": "windows-pytorch",
+  "model": "medium",
+  "repo": "stabilityai/stable-audio-3-medium",
+  "code_revision": "779434a908193105335fd8d833418603625b2859",
+  "revision": "d4d3579395a8ac0df4ab13b5b1d7138ce7290f81",
+  "weights_sha256": "48d9c65e290e7bcd5194e0633bfc2424a59ee9683f5c2d58762d997b7d8ce0b5",
+  "text_encoder_sha256": "9b05ea5a4f211d023832f706fb2c0e83e4fc721b6da35ab69ceb0b55eb7800d3",
+  "lockfile_sha256": "f6422550a634b3e44664235910835bde49ec930b8026ec34f28e4ddc2e724150",
+  "python": "3.12.16",
+  "torch": "2.7.1+cu128",
+  "torchaudio": "2.7.1+cu128",
+  "cuda": "12.8",
+  "flash_attention": "2.7.4",
+  "compute_capability": [8, 9],
+  "max_seconds": 120,
+  "min_free_vram_mib": 10240,
+  "min_free_ram_mib": 19456,
+  "timeout_seconds": 360,
+  "master_filter": "aresample=48000:resampler=swr:filter_size=64:phase_shift=10:cutoff=0.97:exact_rational=1"
+}
