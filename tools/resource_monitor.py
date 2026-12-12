@@ -42,8 +42,9 @@ class _ProcessCounters(ctypes.Structure):
 
 
 class ResourceMonitor:
-    def __init__(self, pid: int):
+    def __init__(self, pid: int, *, gpu: bool = True):
         self.pid = pid
+        self.gpu = gpu
         self.samples = []
         self.errors = set()
         self.stop = threading.Event()
@@ -87,6 +88,11 @@ class ResourceMonitor:
             sample["comfy_ram_mib"] = round(counters.working_set / MIB, 1)
         else:
             self.errors.add(f"Не вдалося прочитати RAM процесу {self.pid}.")
+        if self.gpu:
+            self._sample_gpu(sample)
+        self.samples.append(sample)
+
+    def _sample_gpu(self, sample):
         try:
             output = subprocess.check_output(
                 ["nvidia-smi", "--id=0", "--query-gpu=memory.used", "--format=csv,noheader,nounits"],
@@ -96,7 +102,6 @@ class ResourceMonitor:
             sample["gpu_vram_mib"] = int(output.strip())
         except (OSError, ValueError, subprocess.SubprocessError) as exc:
             self.errors.add(f"Не вдалося прочитати NVIDIA VRAM ({type(exc).__name__}).")
-        self.samples.append(sample)
 
     def peaks(self):
         return {

@@ -66,6 +66,7 @@
 | PyTorch | Типові `%USERPROFILE%\.cache\torch\hub` і `%LOCALAPPDATA%\torch_extensions\torch_extensions\Cache`. Значного окремого кешу не виявлено | `cache\torch\hub`, `cache\torch\extensions`, `cache\triton`, `cache\cuda` |
 | Node.js та npm | Кеш компіляції Node вимкнений за замовчуванням. npm має `%LOCALAPPDATA%\npm-cache` близько 0,07 ГіБ. Наявний `production\video\.npm-cache` на `D:` займає близько 0,20 ГіБ | `cache\node`, `cache\npm` у студійній консолі |
 | Монтажні проєкти | `production\video` містить код і встановлені залежності | `projects` для нових медіапроєктів. Вкажіть цю теку при створенні проєкту в редакторі |
+| Звукові ефекти | Локальні звуки окремих проєктів | `sfx_library` для бібліотеки, `projects\sfx-studio-benchmark` для тестового набору, `cache\stable-audio-3` для спільних ваг Medium і Small SFX |
 
 41 PNG і MP4 зі старих input та output скопійовано зі звіркою SHA-256. Оригінали, історичні журнали та код студії залишаються на `D:`. Сервер використовує ваги із `D:\AI\ComfyUI_windows_portable\ComfyUI\models` і під'єднані шляхи AUTOMATIC1111. Для повернення до колишніх шляхів після завершення черги вкажіть `D:\AI Media Studio\media` у файлі `studio/storage-root.txt` і перезапустіть студію. Нові медіа залишаться доступні у своїх теках на `E:`.
 

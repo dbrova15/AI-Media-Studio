@@ -10,6 +10,7 @@ from .audio import mix_tracks
 from .music.montage import enabled_tracks, prepare_music, roles_for
 from .runtime import PRODUCTION, file_hash, key, probe, read_json, run, tool, write_json
 from .timeline import timeline, milliseconds
+from .tracks import absolute_tracks
 from .voice import HOME_DIR, speak, subtitles, voices
 
 
@@ -58,25 +59,6 @@ def narration_for(scene, duration, cache):
 def shift_cues(cues, offset):
     return [{**cue, "start_ms": cue["start_ms"] + offset, "end_ms": cue["end_ms"] + offset}
             for cue in cues]
-
-
-def absolute_tracks(tracks, base, offset=0, duration=None):
-    for track in tracks:
-        start = track.get("start_ms", 0)
-        source = (base / track["file"]).resolve(strict=True)
-        placed = {**track, "file": source, "start_ms": offset + start}
-        if start < 0:
-            raise ValueError(f"Від’ємний час початку аудіо: {source}")
-        if duration is not None:
-            remaining = duration - start
-            length = track.get("duration_ms")
-            if length is None:
-                available = round(float(probe(source)["format"]["duration"]) * 1000)
-                length = min(remaining, available - track.get("source_ms", 0))
-            if not 0 < length <= remaining:
-                raise ValueError(f"Доріжка виходить за межі сцени: {source}")
-            placed["duration_ms"] = length
-        yield placed
 
 
 def prepare_scenes(scenes, spans, base, cache, assets, format_name, width, height, fps, scratch, include_captions, roles=None):
@@ -138,8 +120,9 @@ def render(project_file, destination, cache=None, format_override=None, *, inclu
             for job in jobs:
                 rendered = Path(job["output"])
                 rendered.replace(cache / rendered.name)
-        tracks = absolute_tracks(enabled_tracks(project.get("audio", []), roles), project_file.parent)
         duration = milliseconds(spans[-1]["end"], fps)
+        tracks = absolute_tracks(enabled_tracks(project.get("audio", []), roles), project_file.parent,
+                                 timeline_duration=duration)
         mix_tracks([*tracks, *scene_audio, *music], duration, scratch / "mix.wav")
         assemble(clips, spans, fps, scratch / "mix.wav", scratch / "final.mp4")
         subtitles(scratch / "captions", cues)

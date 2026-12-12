@@ -9,6 +9,7 @@ AI Media Studio — локальна студія для створення ві
 | **ComfyUI** | DreamShaper 8 та FLUX.2 Klein 4B FP8 генерують і редагують зображення, а Wan 2.2 TI2V 5B створює короткі відео з тексту або стартового кадру. Готові графи доступні для [інтерфейсу](workflows/ui) й [API](workflows/api). |
 | **Voice Studio** | Piper і HolosTTS озвучують текст локально. Qwen3‑TTS VoiceDesign створює голос за описом, а Base дає змогу повторно використовувати голос із локальної бібліотеки. Синтез зберігає WAV і таймінги реплік. [Озвучування](WORKFLOWS.md#voice-studio) |
 | **Music Studio** | Stable Audio 3 Medium генерує музику до 120 секунд, створює варіації та продовжує аудіо. ACE-Step 1.5 Turbo AIO доступний як резервний рушій. Бібліотека зберігає дублі, які можна затвердити й використати в монтажі. [Музика](WORKFLOWS.md#music-studio) |
+| **SFX Studio** | Stable Audio 3 Small SFX і Medium створюють короткі ефекти та атмосфери. Студія зберігає Raw і Master, готує цикли, підтримує бібліотеку за ID та експортує пакети WAV/OGG для Godot. [Звукові ефекти](WORKFLOWS.md#sfx-studio) |
 | **Субтитри** | Faster-Whisper розпізнає мовлення в аудіо й відео та створює таймінги слів, SRT і VTT. Для синтезованої озвучки субтитри можна побудувати з таймінгів реплік. [Команди](WORKFLOWS.md#монтажний-json) |
 | **Монтаж і експорт** | Remotion рендерить сцени, рух камери, переходи й титри. FFmpeg зводить голос, музику й ефекти та збирає фінальний MP4. На виході також доступні WAV-мікс і окремі субтитри. [Демопроєкт](production/demo/project.json) · [Схема JSON](production/project.schema.json) |
 | **CLI та локальне API** | `studio.cli` подає завдання до ComfyUI й перевіряє чергу. `studio.production` запускає монтаж, синтез голосу й музики, транскрипцію та зведення звуку. [Робочі процеси](WORKFLOWS.md) |
@@ -31,6 +32,7 @@ pwsh -File .\Deploy-Studio.ps1 -Plan
 python -X utf8 -B -m studio.cli status
 python -X utf8 -B -m studio.production voice engines
 python -X utf8 -B -m studio.production music engines
+python -X utf8 -B -m studio.production sfx engines
 ```
 
 Код, графи, маніфести моделей і файли з версіями залежностей входять до складу Git. Ваги, робочі медіапроєкти, кеші та результати зберігаються в локальному сховищі. [Карта сховища](STORAGE.md)

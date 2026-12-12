@@ -94,6 +94,57 @@ $sample = 'E:\AI Media Storage\input\studio-sample.png'
 
 У **Soundtrack Mode** задайте `soundtrack.clips` у монтажному JSON. Для команди `music mix` передайте ті самі `clips` і `duration_ms` на верхньому рівні. Кліп вказує `file` або `composition_id` затвердженої композиції, а також `start_ms`, `source_start_ms`, `source_end_ms`, `fade_in_ms`, `fade_out_ms` і `gain_db`. Суміжні кліпи з однаковими fade на перекритті утворюють crossfade. `repeat` задає кількість повторень фрагмента, `repeat_crossfade_ms` задає плавний стик. Точки `automation` містять `time_ms` від початку фрагмента і `gain_db`. Навмисні паузи задайте в `silences` як `start_ms` і `end_ms`. Готовий суцільний саундтрек оформіть одним кліпом. Для одного рендера виберіть один режим або звичайні доріжки `audio` з роллю `music`. [Схема](production/project.schema.json) · [Зразки та результати локального тесту](runs/music-studio-ace-step/REPORT.md)
 
+### SFX Studio
+
+Префікс команд `python -X utf8 -B -m studio.production sfx`. Бібліотека зберігається у `sfx_library` всередині налаштованого медіасховища. Для тестів задайте `STUDIO_SFX_LIBRARY` або `sfx --library PATH`. Для Small SFX доступні `cpu` й `cuda`. CPU є стандартним для Small SFX, CUDA — обов’язковим для Medium. Перевіряйте вільну RAM і VRAM перед пакетом. [Встановлення](INSTALLATION.md) · [Реєстр моделей](MODEL_REGISTRY.md#stable-audio-3-small-sfx)
+
+```powershell
+python -X utf8 -B -m studio.production sfx engines
+python -X utf8 -B -m studio.production sfx generate REQUEST.json
+python -X utf8 -B -m studio.production sfx generate-batch BATCH.json
+python -X utf8 -B -m studio.production sfx variations REQUEST.json
+python -X utf8 -B -m studio.production sfx edit EDIT.json
+python -X utf8 -B -m studio.production sfx import IMPORT.json
+python -X utf8 -B -m studio.production sfx trim ID
+python -X utf8 -B -m studio.production sfx normalize ID --peak-db -2
+python -X utf8 -B -m studio.production sfx make-loop ID --crossfade-ms 250
+python -X utf8 -B -m studio.production sfx list --status draft
+python -X utf8 -B -m studio.production sfx inspect ID
+python -X utf8 -B -m studio.production sfx approve ID
+python -X utf8 -B -m studio.production sfx archive ID
+python -X utf8 -B -m studio.production sfx export EXPORT.json NEW_PACK
+python -X utf8 -B -m studio.production sfx benchmark PLAN.json --smoke-only
+```
+
+Запит генерації містить `name`, `project`, `category` та англомовний `prompt`. Описуйте джерело, одну дію, дистанцію, характер запису й згасання. Для семплів і коротких ефектів додавайте `TrackType: SFX` до промпту. Передайте `seed` із `variants` або список `seeds`. Для пакета використайте `{"defaults": {...}, "items": [...]}`. Кожен запис має свій ID та SHA-256 Raw/Master. [Підказки Stable Audio](https://github.com/Stability-AI/stable-audio-3/blob/main/docs/guides/prompting.md)
+
+```json
+{
+  "name": "Розіграш карти",
+  "project": "Cursed Dungeon",
+  "category": "card_game",
+  "prompt": "TrackType: SFX. One playing card snaps flat onto wood. Close dry Foley with a sharp paper slap and a short wooden decay.",
+  "model": "small-sfx",
+  "device": "cuda",
+  "duration": 5,
+  "seed": 1729,
+  "steps": 8,
+  "variants": 3,
+  "output_format": "wav",
+  "processing": {"trim_silence": true, "attack_pad_ms": 12, "target_peak_db": -2}
+}
+```
+
+Для атмосфери виберіть `ambience` і довшу тривалість у межах профілю. Для власного циклу використайте `make-loop` на стабільному інтервалі, вказавши межі у мілісекундах. Запис Master зберігається у Float32 WAV. Додатковий `output_format: "ogg"` створює копію для прослуховування. Для зовнішнього імпорту задайте `file`, `sha256`, `license`, `origin` і `rights_confirmed: true` разом із назвою, проєктом і категорією. Команди обробки роблять нові чернетки з посиланням на вихідний запис.
+
+Для Audio Edit задайте `method` як `audio_to_audio`, `continuation` або `inpainting`. Для звуку з бібліотеки передайте `source_id`. Для зовнішнього референсу додайте `reference`, `reference_sha256`, `reference_license`, `reference_origin` і `rights_confirmed: true`. Audio-to-audio використовує `init_noise_level`, inpainting — `mask_start_seconds` і `mask_end_seconds`. Продовження починається на кінці джерела.
+
+Для Sequence згенеруйте кліпи окремо і розмістіть їх у `audio` проєкту або сцени. Для монтажного джерела `sfx_id` використовуйте роль `sfx` чи `ambience`. Поле `duration_ms` задає тривалість одного дубля, `repeat` — кількість відтворень. Fades застосовуються до початку першого й завершення останнього повтору. Для кількох накладених звуків задайте окремі доріжки зі своїми `start_ms` та `gain_db`. Ролі можна вимкнути через `audio_roles`.
+
+Game Audio Export приймає `{"profile":"godot","sample_rate":48000,"assets":[{"basename":"sword_hit","ids":["ID1","ID2"],"spatial":true}]}`. Для коротких звуків використовує PCM16 WAV, для атмосфери — Ogg Vorbis. Для групи за потреби задайте `format`, `loop` і `crossfade_ms`. Застосуйте параметри Loop і Loop Offset з маніфесту на вкладці Import у Godot і прослухайте кілька повторів у Advanced. [Документація Godot](https://docs.godotengine.org/en/stable/tutorials/assets_pipeline/importing_audio_samples.html)
+
+Бенчмарк використовує один план для обох моделей. Типовий план Cursed Dungeon зберігається локально в `runs/sfx-studio-benchmark/prompts.json`. У новій копії студії передайте шлях до власного плану або відновіть локальний план. Запустіть команду без `--smoke-only`, щоб після smoke tests перейти до парної матриці. Повторний запуск читає готові записи та перевіряє SHA-256. Результати зберігаються в медіасховищі, звіт і матеріали відбору — у теці контрольного прогону. [Бенчмарк Cursed Dungeon](BENCHMARKS.md#cursed-dungeon-sfx-на-rtx-4070-super)
+
 ### Cinematic Animated Stills
 
 Додайте до сцени зі статичною ілюстрацією об’єкт `cinematic`, щоб увімкнути повноекранне кадрування з плавною зміною кольору. Вкажіть `frames`, `camera.from` і `camera.to`. Масштаб `1` покриває кадр, а допустиме зміщення зростає зі збільшенням масштабу. Додатне зміщення рухає зображення праворуч або вниз. `cinematic.interpolation` приймає `sine` та `linear`.

@@ -4,6 +4,10 @@
 
 Офіційні post-trained ваги Medium та T5Gemma використовуються в одному HF snapshot `d4d3579395a8ac0df4ab13b5b1d7138ce7290f81`. Розмір головного checkpoint із вбудованим SAME-L — 9 222 116 660 байтів. У реєстрі ізольованого runtime є розміри й SHA-256 усіх дев’яти файлів, ревізія коду, lockfile та CUDA-профіль. Runtime — `D:\AI\stable-audio-3`, кеш — під `cache/stable-audio-3` у сховищі студії. Ваги мають умови Stable Audio Community License, T5Gemma також має умови Gemma, код — MIT. Питання комерційного випуску погоджується окремо. [Маніфест SHA-256](production/music/stable_audio_3/snapshot.json) · [Профіль](production/music/stable_audio_3/profile.json) · [Умови й джерела](runs/stable-audio-3-benchmark/LICENSES.md)
 
+## Stable Audio 3 Small SFX
+
+Post-trained `stabilityai/stable-audio-3-small-sfx` працює в наявному runtime Stable Audio 3. Ревізія — `05ca3857881c94a2b84026b1111c537d78f5f9f0`. Checkpoint має 2 270 384 940 байтів і SHA-256 `ed9cf1b6172f1a8c2921a9560c21109ff3239524563ced9dce6dcdef41e2f515`. У кеші перевірено всі 12 файлів. Сім ідентичних файлів T5Gemma повторно використано через жорсткі посилання на тому самому томі. Діють Stable Audio Community License і Gemma Terms of Use. Перелік ліцензійних джерел зберігається локально в `runs/sfx-studio-benchmark/LICENSES.md`. [SHA-256 артефактів](production/sfx/small-sfx.snapshot.json) · [Картка моделі](https://huggingface.co/stabilityai/stable-audio-3-small-sfx)
+
 ## ACE-Step 1.5 Turbo AIO
 
 Встановлено один checkpoint `checkpoints/ace_step_1.5_turbo_aio.safetensors` у каталозі моделей ComfyUI. Інсталятор звірив розмір 10 025 478 736 байтів та SHA-256 `67b0f43aa5c51c840bd0228e6a935d8ff416ec87e5df2fc0637da17a561252bc`. Comfy-Org позначає пакування як Apache-2.0, а авторська публікація ACE-Step має позначку MIT. [Маніфест студії](studio/models.json) · [Ревізія Comfy-Org](https://huggingface.co/Comfy-Org/ACE-Step-1.5/blob/d84f74778c9389dba94211b51ee4354f7a9e6300/checkpoints/ace_step_1.5_turbo_aio.safetensors) · [Авторська публікація](https://huggingface.co/ACE-Music/Ace-Step1.5)

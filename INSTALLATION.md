@@ -20,6 +20,13 @@
 
 Для першого завантаження Stable Audio 3 Medium відкрийте картку моделі, отримайте доступ і ввійдіть через `uvx --from huggingface-hub==1.33.0 hf auth login`. Ваги та артефакти беруться із зафіксованої ревізії. За наявності повного перевіреного кешу цей крок авторизації можна пропустити. [Stable Audio 3 Medium](https://huggingface.co/stabilityai/stable-audio-3-medium)
 
+Для SFX Studio встановіть post-trained Small SFX поверх чинного runtime Stable Audio. Отримайте доступ до моделі на Hugging Face. З кореня студії виконайте команду нижче. Вона перевіряє розмір і SHA-256 файлів і повторно використовує вміст кешу Medium, коли артефакти збігаються. Наявне Python-середовище підтримує PCM16 і Ogg Vorbis через `soundfile`. [Small SFX](https://huggingface.co/stabilityai/stable-audio-3-small-sfx)
+
+```powershell
+& 'D:/AI/stable-audio-3/.venv/Scripts/python.exe' -X utf8 -B -m production.sfx.install_small_sfx
+python -X utf8 -B -m studio.production sfx engines
+```
+
 На новій копії типовими є сусідні `AI Media Studio Runtime` і `AI Media Storage`. Явно задані шляхи записуються в ігноровані Git файли `studio/comfy-root.txt` і `studio/storage-root.txt`. Для вже розгорнутої копії повторіть команду без параметрів шляхів. На чинній інсталяції буде використано наявний `D:\AI\ComfyUI_windows_portable` і задане сховище. Щоб використати локальний офіційний архів ComfyUI, передайте `-ComfyArchive 'D:\архіви\ComfyUI_windows_portable_nvidia.7z'`. Після обриву завантаження повторіть ту саму команду.
 
 Скрипт із чистої копії підключає теки `media`, `runs`, `voice_library`, `music_library` і `production/voice/models` до відповідних тек у `studio-local` під коренем даних. Наявні теки використовуються на місці. Готові рендери, вхідні ілюстрації, монтажні проєкти, голосові профілі й музичну бібліотеку відновлюйте з окремої приватної копії. Для перенесення чинної студії зберігайте активне сховище, локальні `media`, `runs`, бібліотеки та потрібні `production/cursed-dungeon*` і `production/demo/assets`. Звіти й посилання на історичні експорти в документації доступні після відновлення відповідних тек. Тестові Mova-TTS і StyleTTS2 були окремими експериментами. DreamShaper працює напряму в ComfyUI, тож окреме встановлення редактора AUTOMATIC1111 для нової студії зайве.

@@ -7,6 +7,9 @@ import sys
 
 from .audio import mix_tracks
 from .music import cli as music_cli
+from .music.montage import enabled_tracks, roles_for
+from .sfx import cli as sfx_cli
+from .tracks import absolute_tracks
 from .project import render
 from .qwen import cli as qwen_cli
 from .runtime import probe, read_json, write_json
@@ -21,6 +24,7 @@ def parser():
     sub = cli.add_subparsers(dest="command", required=True)
     sub.add_parser("comfy", help="Генерація та редагування через чинний ComfyUI CLI")
     music_cli.add_commands(sub)
+    sfx_cli.add_commands(sub)
     sub.add_parser("voices", help="Список локальних голосів Piper")
     voice_studio = sub.add_parser("voice", help="Локальний багатомодельний синтез")
     voice_commands = voice_studio.add_subparsers(dest="voice_command", required=True)
@@ -56,6 +60,8 @@ def parser():
 def execute(args):
     if args.command == "music":
         return music_cli.execute(args)
+    if args.command == "sfx":
+        return sfx_cli.execute(args)
     if args.command == "voices":
         return voices()
     if args.command == "voice":
@@ -87,8 +93,8 @@ def execute(args):
         subtitles(prefix, result["segments"])
         return result
     plan = read_json(args.project)
-    tracks = [{**track, "file": (args.project.parent / track["file"]).resolve(strict=True)}
-              for track in plan["audio"]]
+    tracks = list(absolute_tracks(enabled_tracks(plan["audio"], roles_for(plan)), args.project.parent,
+                                  timeline_duration=plan["duration_ms"]))
     mix_tracks(tracks, plan["duration_ms"], args.output)
     return {"output": str(args.output)}
 

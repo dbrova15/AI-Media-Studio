@@ -134,9 +134,16 @@
     },
     "track": {
       "type": "object",
-      "required": ["file", "role"],
+      "required": ["role"],
+      "oneOf": [
+        {"required": ["file"]},
+        {"required": ["sfx_id"], "properties": {"role": {"enum": ["sfx", "ambience"]}}}
+      ],
+      "not": {"required": ["file", "sfx_id"]},
       "properties": {
         "file": {"type": "string", "minLength": 1},
+        "sfx_id": {"type": "string", "pattern": "^[0-9a-f]{32}$"},
+        "repeat": {"type": "integer", "minimum": 1, "default": 1},
         "role": {"enum": ["voice", "music", "ambience", "sfx"]},
         "start_ms": {"type": "integer", "minimum": 0},
         "source_ms": {"type": "integer", "minimum": 0},

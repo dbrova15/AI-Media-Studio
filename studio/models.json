@@ -105,5 +105,15 @@
     "bytes": 682293092,
     "sha256": "836b7b357f5ea43e889936a3709af68dfe3751881acefe4ecf0dbd30ba571258",
     "url": "https://huggingface.co/Qwen/Qwen3-TTS-12Hz-1.7B-VoiceDesign/resolve/5ecdb67327fd37bb2e042aab12ff7391903235d3/speech_tokenizer/model.safetensors"
+  },
+  {
+    "family": "stable-audio-3",
+    "runtime": "stable-audio-3",
+    "category": "small-sfx",
+    "file": "model.safetensors",
+    "license": "Stable Audio Community License",
+    "bytes": 2270384940,
+    "sha256": "ed9cf1b6172f1a8c2921a9560c21109ff3239524563ced9dce6dcdef41e2f515",
+    "url": "https://huggingface.co/stabilityai/stable-audio-3-small-sfx/resolve/05ca3857881c94a2b84026b1111c537d78f5f9f0/model.safetensors"
   }
 ]
